@@ -339,7 +339,7 @@ export default function App() {
             </span>
           </div>
 
-          <div className="flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar">
+          <div className="flex items-center gap-2 overflow-x-auto md:flex-wrap pb-2 no-scrollbar">
             <button
               onClick={() => setActivePack('all')}
               className={`shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
