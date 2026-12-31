@@ -11,12 +11,13 @@ import {
   DollarSign,
   ExternalLink,
   Flame,
-  Gift,
+  GraduationCap,
   Heart,
   Megaphone,
   MonitorPlay,
   Sparkles,
   Target,
+  Tv,
 } from 'lucide-react';
 import { BRAND_CONFIG, type PackInfo, type SalesPlaybook } from '../data/catalog';
 
@@ -55,10 +56,13 @@ export function PlaybookModal({
 
   if (!item || !pack) return null;
 
+  const via1Content = `Muestra «${item.name}» ya terminado en cámara y comenta la lógica general o enfoque de prompt con IA/Vibe Coding para retener vistas (Ads) — SIN regalar el código ni el paso a paso completo. Enfoque demo: ${item.giveForFree}`;
+  const via2Skool = `${pack.skoolAngle} (Taller pago fijo de días/semanas o suscripción Skool con acceso privado para clonar).`;
+  const via3Direct = item.chargeFor;
+
   const fullScript = [
-    `=== GUIÓN DE LIVE (ESTILO HORMOZI): ${item.name} ===`,
-    `Línea: ${pack.shortName} | Modelo: ${item.hormoziModelLabel}`,
-    `Precio ref. pago: ${item.priceLabel}`,
+    `=== GUIÓN DE LIVE (3 VÍAS · VIBE CODING): ${item.name} ===`,
+    `Línea: ${pack.shortName} | Venta Directa ref.: ${item.priceLabel}`,
     item.demoUrl ? `Demo en vivo: ${item.demoUrl}` : '',
     ``,
     `1) GANCHO (0-15 s):`,
@@ -74,9 +78,10 @@ export function PlaybookModal({
     `   - ANTES: ${item.beforeFeeling}`,
     `   - DESPUÉS: ${item.afterFeeling}`,
     ``,
-    `5) OFERTA ESTILO ALEX HORMOZI:`,
-    `   - LO QUE DAS GRATIS: ${item.giveForFree}`,
-    `   - DÓNDE COBRAS: ${item.chargeFor}`,
+    `5) TUS 3 VÍAS DE MONETIZACIÓN:`,
+    `   - VÍA 1 (Contenido / Ads · Vibe Coding): ${via1Content}`,
+    `   - VÍA 2 (Taller / Comunidad Skool): ${via2Skool}`,
+    `   - VÍA 3 (Venta Directa del Software): ${via3Direct}`,
     ``,
     `6) 3 ÁNGULOS DE VENTA:`,
     ...item.angles.map((a, i) => `   - Ángulo ${i + 1} (${a.label}): ${a.copy}`),
@@ -165,7 +170,7 @@ export function PlaybookModal({
                   : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100'
               }`}
             >
-              Tablero Completo
+              Tablero 3 Vías
             </button>
             <button
               type="button"
@@ -228,27 +233,27 @@ export function PlaybookModal({
         </div>
       </header>
 
-      {/* Full-Screen Single-View Bento Content (No scrolling required on desktop!) */}
-      <div className="flex-1 overflow-y-auto lg:overflow-hidden p-3 sm:p-4 lg:p-5">
+      {/* Full-Screen Bento Content */}
+      <div className="flex-1 overflow-y-auto lg:overflow-hidden p-3 sm:p-4 lg:p-4">
         {viewMode === 'desglose' ? (
-          <div className="max-w-[1600px] mx-auto lg:h-full grid grid-cols-1 lg:grid-cols-12 lg:grid-rows-[auto_1fr_auto] gap-3.5">
-            {/* ROW 1: Qué es (5 cols) + Gancho 0-15s (7 cols) */}
-            <section className="lg:col-span-5 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 flex flex-col justify-center gap-2 shadow-xs">
+          <div className="max-w-[1600px] mx-auto lg:h-full grid grid-cols-1 lg:grid-cols-12 lg:grid-rows-[auto_1fr_auto] gap-3">
+            {/* ROW 1: Qué es + Nota Estado (5 cols) + Gancho 0-15s (7 cols) */}
+            <section className="lg:col-span-5 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-3.5 flex flex-col justify-center gap-1.5 shadow-xs">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
                   <Target className="w-3.5 h-3.5 text-zinc-700 dark:text-zinc-300" />
                   <span>De qué trata el proyecto</span>
                 </div>
-                <span className="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300">
-                  {item.hormoziModelLabel}
+                <span className="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 truncate">
+                  Vibe Coding · 3 Vías
                 </span>
               </div>
-              <p className="text-sm font-medium text-zinc-800 dark:text-zinc-200 leading-snug">
+              <p className="text-xs sm:text-sm font-medium text-zinc-800 dark:text-zinc-200 leading-snug">
                 {item.whatItIs}
               </p>
               {item.readinessWarning && (
                 <div
-                  className={`rounded-xl border px-3 py-2 text-xs leading-snug ${
+                  className={`rounded-xl border px-2.5 py-1.5 text-[11px] leading-snug ${
                     item.readinessWarning.status === 'incompleto'
                       ? 'bg-rose-50 dark:bg-rose-950/30 border-rose-300 dark:border-rose-800 text-rose-900 dark:text-rose-200'
                       : item.readinessWarning.status === 'falta-pulir'
@@ -258,19 +263,16 @@ export function PlaybookModal({
                           : 'bg-slate-100 dark:bg-slate-900 border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200'
                   }`}
                 >
-                  <div className="font-extrabold flex items-center gap-1">
-                    <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
-                    <span>{item.readinessWarning.label}</span>
-                  </div>
-                  <div className="mt-0.5">
-                    <strong>Falta:</strong> {item.readinessWarning.missing} ·{' '}
-                    <strong>Siguiente paso:</strong> {item.readinessWarning.howToContinue}
-                  </div>
+                  <span className="font-extrabold inline-flex items-center gap-1">
+                    <AlertTriangle className="w-3 h-3 shrink-0" />
+                    {item.readinessWarning.label}:
+                  </span>{' '}
+                  {item.readinessWarning.missing} <strong>→ {item.readinessWarning.howToContinue}</strong>
                 </div>
               )}
             </section>
 
-            <section className="lg:col-span-7 rounded-2xl border border-amber-400/60 dark:border-amber-500/40 bg-amber-50/90 dark:bg-amber-500/10 p-4 flex flex-col justify-center gap-1.5 shadow-xs">
+            <section className="lg:col-span-7 rounded-2xl border border-amber-400/60 dark:border-amber-500/40 bg-amber-50/90 dark:bg-amber-500/10 p-3.5 flex flex-col justify-center gap-1.5 shadow-xs">
               <div className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-amber-800 dark:text-amber-300">
                 <Flame className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
                 <span>Gancho de Apertura para el Live (0–15 s)</span>
@@ -280,20 +282,20 @@ export function PlaybookModal({
               </p>
             </section>
 
-            {/* ROW 2: Problemas (4 cols) + Estrategia Hormozi (4 cols) + Transformación Emocional (4 cols) */}
-            <section className="lg:col-span-4 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 flex flex-col justify-between gap-2.5 shadow-xs">
-              <div className="space-y-2.5">
+            {/* ROW 2: Problemas (3 cols) + Estrategia 3 Vías (6 cols) + Transformación Emocional (3 cols) */}
+            <section className="lg:col-span-3 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-3.5 flex flex-col justify-between gap-2 shadow-xs">
+              <div className="space-y-2">
                 <div className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-rose-700 dark:text-rose-400">
                   <AlertTriangle className="w-3.5 h-3.5" />
                   <span>3 Problemas que Resuelve</span>
                 </div>
-                <ul className="space-y-2.5">
+                <ul className="space-y-2">
                   {item.problems.map((problem, idx) => (
                     <li
                       key={idx}
-                      className="flex items-start gap-2.5 text-xs sm:text-sm text-zinc-800 dark:text-zinc-200 leading-snug"
+                      className="flex items-start gap-2 text-xs text-zinc-800 dark:text-zinc-200 leading-snug"
                     >
-                      <span className="shrink-0 w-5 h-5 rounded-full bg-rose-500/15 text-rose-700 dark:text-rose-300 font-mono text-xs font-bold flex items-center justify-center mt-0.5">
+                      <span className="shrink-0 w-4 h-4 rounded-full bg-rose-500/15 text-rose-700 dark:text-rose-300 font-mono text-[10px] font-bold flex items-center justify-center mt-0.5">
                         {idx + 1}
                       </span>
                       <span>{problem}</span>
@@ -301,11 +303,11 @@ export function PlaybookModal({
                   ))}
                 </ul>
               </div>
-              <div className="flex flex-wrap gap-1.5 pt-2 border-t border-zinc-100 dark:border-zinc-800">
+              <div className="flex flex-wrap gap-1 pt-2 border-t border-zinc-100 dark:border-zinc-800">
                 {item.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300"
+                    className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300"
                   >
                     #{tag}
                   </span>
@@ -313,61 +315,65 @@ export function PlaybookModal({
               </div>
             </section>
 
-            <section className="lg:col-span-4 rounded-2xl border border-emerald-500/40 bg-gradient-to-b from-emerald-50/70 to-white dark:from-emerald-500/10 dark:to-zinc-900 p-4 flex flex-col gap-2.5 shadow-xs">
+            <section className="lg:col-span-6 rounded-2xl border border-emerald-500/40 bg-gradient-to-b from-emerald-50/60 to-white dark:from-emerald-500/10 dark:to-zinc-900 p-3.5 flex flex-col gap-2 shadow-xs">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
                   <Sparkles className="w-3.5 h-3.5" />
-                  <span>Oferta Alex Hormozi</span>
+                  <span>Tus 3 Vías de Monetización (Vibe Coding · Skool · Software)</span>
                 </div>
-                <span className="text-[11px] font-mono font-bold px-2 py-0.5 rounded-md bg-emerald-600 text-white">
-                  {item.priceLabel}
+                <span className="text-[11px] font-mono font-bold px-2 py-0.5 rounded-md bg-emerald-600 text-white shrink-0">
+                  Vía 3: {item.priceLabel}
                 </span>
               </div>
 
-              <div className="flex-1 grid grid-rows-2 gap-2.5">
-                <div className="rounded-xl border border-emerald-200 dark:border-emerald-900/60 bg-white dark:bg-zinc-950 p-3 flex flex-col justify-center gap-1">
-                  <div className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase text-emerald-700 dark:text-emerald-400">
-                    <Gift className="w-3.5 h-3.5" />
-                    <span>1. Lo que das GRATIS</span>
+              <div className="flex-1 grid grid-rows-3 gap-2">
+                <div className="rounded-xl border border-sky-200 dark:border-sky-900/60 bg-white dark:bg-zinc-950 px-3 py-2 flex flex-col justify-center gap-0.5">
+                  <div className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase text-sky-700 dark:text-sky-400">
+                    <Tv className="w-3.5 h-3.5" />
+                    <span>Vía 1 · Escaparate Live & Ads (Muestras el resultado, NO regalas el código)</span>
                   </div>
-                  <p className="text-xs sm:text-sm text-zinc-800 dark:text-zinc-200 leading-snug">
-                    {item.giveForFree}
-                  </p>
+                  <p className="text-xs text-zinc-800 dark:text-zinc-200 leading-snug">{via1Content}</p>
                 </div>
 
-                <div className="rounded-xl border border-amber-200 dark:border-amber-900/60 bg-white dark:bg-zinc-950 p-3 flex flex-col justify-center gap-1">
-                  <div className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase text-amber-700 dark:text-amber-400">
-                    <DollarSign className="w-3.5 h-3.5" />
-                    <span>2. Dónde COBRAS</span>
+                <div className="rounded-xl border border-violet-200 dark:border-violet-900/60 bg-white dark:bg-zinc-950 px-3 py-2 flex flex-col justify-center gap-0.5">
+                  <div className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase text-violet-700 dark:text-violet-400">
+                    <GraduationCap className="w-3.5 h-3.5" />
+                    <span>Vía 2 · Taller Fijo / Comunidad Skool (Paso a paso + Acceso a clonar)</span>
                   </div>
-                  <p className="text-xs sm:text-sm text-zinc-800 dark:text-zinc-200 leading-snug">
-                    {item.chargeFor}
-                  </p>
+                  <p className="text-xs text-zinc-800 dark:text-zinc-200 leading-snug">{via2Skool}</p>
+                </div>
+
+                <div className="rounded-xl border border-emerald-200 dark:border-emerald-900/60 bg-white dark:bg-zinc-950 px-3 py-2 flex flex-col justify-center gap-0.5">
+                  <div className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase text-emerald-700 dark:text-emerald-400">
+                    <DollarSign className="w-3.5 h-3.5" />
+                    <span>Vía 3 · Venta Directa del Software (Listo para Implementar)</span>
+                  </div>
+                  <p className="text-xs text-zinc-800 dark:text-zinc-200 leading-snug">{via3Direct}</p>
                 </div>
               </div>
             </section>
 
-            <section className="lg:col-span-4 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 flex flex-col gap-2.5 shadow-xs">
+            <section className="lg:col-span-3 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-3.5 flex flex-col gap-2 shadow-xs">
               <div className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-violet-700 dark:text-violet-400">
                 <Heart className="w-3.5 h-3.5" />
                 <span>Transformación Emocional</span>
               </div>
 
-              <div className="flex-1 grid grid-rows-2 gap-2.5">
-                <div className="rounded-xl border border-rose-200 dark:border-rose-900/50 bg-rose-50/70 dark:bg-rose-950/20 p-3 flex flex-col justify-center gap-1">
-                  <div className="text-[11px] font-extrabold uppercase text-rose-700 dark:text-rose-400">
-                    Antes (Cómo sufre hoy)
+              <div className="flex-1 grid grid-rows-2 gap-2">
+                <div className="rounded-xl border border-rose-200 dark:border-rose-900/50 bg-rose-50/70 dark:bg-rose-950/20 p-2.5 flex flex-col justify-center gap-0.5">
+                  <div className="text-[10px] font-extrabold uppercase text-rose-700 dark:text-rose-400">
+                    Antes (Dolor hoy)
                   </div>
-                  <p className="text-xs sm:text-sm text-zinc-800 dark:text-zinc-200 leading-snug">
+                  <p className="text-xs text-zinc-800 dark:text-zinc-200 leading-snug">
                     {item.beforeFeeling}
                   </p>
                 </div>
 
-                <div className="rounded-xl border border-emerald-200 dark:border-emerald-900/50 bg-emerald-50/70 dark:bg-emerald-950/20 p-3 flex flex-col justify-center gap-1">
-                  <div className="text-[11px] font-extrabold uppercase text-emerald-700 dark:text-emerald-400">
-                    Después (Cómo se sentirá)
+                <div className="rounded-xl border border-emerald-200 dark:border-emerald-900/50 bg-emerald-50/70 dark:bg-emerald-950/20 p-2.5 flex flex-col justify-center gap-0.5">
+                  <div className="text-[10px] font-extrabold uppercase text-emerald-700 dark:text-emerald-400">
+                    Después (Resultado)
                   </div>
-                  <p className="text-xs sm:text-sm text-zinc-800 dark:text-zinc-200 leading-snug">
+                  <p className="text-xs text-zinc-800 dark:text-zinc-200 leading-snug">
                     {item.afterFeeling}
                   </p>
                 </div>
@@ -375,7 +381,7 @@ export function PlaybookModal({
             </section>
 
             {/* ROW 3: 3 Ángulos de Venta (9 cols) + CTA Cierre (3 cols) */}
-            <section className="lg:col-span-9 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 space-y-2.5 shadow-xs">
+            <section className="lg:col-span-9 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-3.5 space-y-2 shadow-xs">
               <div className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
                 <Megaphone className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
                 <span>3 Ángulos de Venta para Rotar en Lives y Reels</span>
@@ -384,7 +390,7 @@ export function PlaybookModal({
                 {item.angles.map((angle, idx) => (
                   <div
                     key={idx}
-                    className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 p-3 space-y-1"
+                    className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 p-2.5 space-y-0.5"
                   >
                     <div className="text-xs font-extrabold text-amber-700 dark:text-amber-400">
                       Ángulo {idx + 1}: {angle.label}
@@ -397,47 +403,47 @@ export function PlaybookModal({
               </div>
             </section>
 
-            <section className="lg:col-span-3 rounded-2xl bg-zinc-900 dark:bg-zinc-800 text-white p-4 flex flex-col justify-between gap-2 shadow-xs">
-              <div className="space-y-1.5">
+            <section className="lg:col-span-3 rounded-2xl bg-zinc-900 dark:bg-zinc-800 text-white p-3.5 flex flex-col justify-between gap-2 shadow-xs">
+              <div className="space-y-1">
                 <div className="text-[11px] font-extrabold uppercase tracking-wider text-amber-400">
-                  CTA de Cierre en Vivo
+                  CTA de Cierre (Skool / Compra)
                 </div>
-                <p className="text-xs sm:text-sm font-semibold leading-snug">{item.liveCta}</p>
+                <p className="text-xs font-semibold leading-snug">{item.liveCta}</p>
               </div>
-              <div className="text-xs font-mono font-bold text-emerald-400 pt-2 border-t border-white/10">
-                WhatsApp: {BRAND_CONFIG.whatsappDisplay}
+              <div className="text-xs font-mono font-bold text-emerald-400 pt-1.5 border-t border-white/10">
+                WA: {BRAND_CONFIG.whatsappDisplay}
               </div>
             </section>
           </div>
         ) : (
-          /* FULL-SCREEN GUIÓN LIVE (TELEPROMPTER) — 5 bloques en pantalla sin scroll */
-          <div className="max-w-[1500px] mx-auto lg:h-full grid grid-cols-1 lg:grid-cols-12 lg:grid-rows-[auto_1fr_auto] gap-3.5">
-            {/* Step 1: Gancho */}
-            <div className="lg:col-span-12 rounded-2xl border-l-4 border-amber-500 bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30 p-4 sm:p-5">
+          /* FULL-SCREEN GUIÓN LIVE (TELEPROMPTER) — 5 bloques 3 Vías sin scroll */
+          <div className="max-w-[1500px] mx-auto lg:h-full grid grid-cols-1 lg:grid-cols-12 lg:grid-rows-[auto_1fr_auto] gap-3">
+            {/* Step 1 */}
+            <div className="lg:col-span-12 rounded-2xl border-l-4 border-amber-500 bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30 p-4">
               <div className="text-xs font-extrabold uppercase tracking-wider text-amber-800 dark:text-amber-300 mb-1">
-                Paso 1 · Abre el Live con este Gancho (0–15 s)
+                Paso 1 · Gancho de Apertura (0–15 s · Vía 1 Retención & Ads)
               </div>
               <p className="text-xl sm:text-2xl font-extrabold text-zinc-900 dark:text-zinc-50 leading-snug">
                 {item.liveHook}
               </p>
             </div>
 
-            {/* Step 2: Agita dolor */}
-            <div className="lg:col-span-4 rounded-2xl border-l-4 border-rose-500 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-5 flex flex-col justify-center gap-3">
+            {/* Step 2 */}
+            <div className="lg:col-span-4 rounded-2xl border-l-4 border-rose-500 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-4 flex flex-col justify-center gap-2.5">
               <div className="text-xs font-extrabold uppercase tracking-wider text-rose-700 dark:text-rose-400">
-                Paso 2 · Agita el Dolor + Muestra Demo
+                Paso 2 · Agita el Dolor + Muestra la App Terminada (Sin regalar el paso a paso)
               </div>
-              <ul className="space-y-2.5 text-sm sm:text-base font-semibold text-zinc-900 dark:text-zinc-100 list-disc pl-5">
+              <ul className="space-y-2 text-sm sm:text-base font-semibold text-zinc-900 dark:text-zinc-100 list-disc pl-5">
                 {item.problems.map((p, i) => (
                   <li key={i}>{p}</li>
                 ))}
               </ul>
             </div>
 
-            {/* Step 3: Transformación */}
-            <div className="lg:col-span-4 rounded-2xl border-l-4 border-violet-500 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-5 flex flex-col justify-center gap-3.5">
+            {/* Step 3 */}
+            <div className="lg:col-span-4 rounded-2xl border-l-4 border-violet-500 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-4 flex flex-col justify-center gap-3">
               <div className="text-xs font-extrabold uppercase tracking-wider text-violet-700 dark:text-violet-400">
-                Paso 3 · Pinta el Antes → Después
+                Paso 3 · Transformación (Antes → Después)
               </div>
               <p className="text-sm sm:text-base text-zinc-700 dark:text-zinc-300 leading-snug">
                 <strong>Hoy sufren:</strong> {item.beforeFeeling}
@@ -450,24 +456,24 @@ export function PlaybookModal({
               </p>
             </div>
 
-            {/* Step 4: Hormozi Gratis -> Cobro */}
-            <div className="lg:col-span-4 rounded-2xl border-l-4 border-emerald-500 bg-emerald-50/60 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30 p-5 flex flex-col justify-center gap-3.5">
+            {/* Step 4: Doble salida Vía 2 (Skool) + Vía 3 (Venta Directa) */}
+            <div className="lg:col-span-4 rounded-2xl border-l-4 border-emerald-500 bg-emerald-50/60 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30 p-4 flex flex-col justify-center gap-3">
               <div className="text-xs font-extrabold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
-                Paso 4 · Jugada Hormozi ({item.priceLabel})
+                Paso 4 · Doble Salida (Vía 2 Skool · Vía 3 Software)
               </div>
-              <p className="text-sm sm:text-base text-zinc-900 dark:text-zinc-100 leading-snug">
-                <strong>🎁 Te doy GRATIS:</strong> {item.giveForFree}
+              <p className="text-sm text-zinc-900 dark:text-zinc-100 leading-snug">
+                <strong>🎓 Vía 2 (Taller / Skool):</strong> {via2Skool}
               </p>
-              <p className="text-sm sm:text-base font-bold text-zinc-900 dark:text-zinc-50 leading-snug">
-                <strong>💰 Cobro en:</strong> {item.chargeFor}
+              <p className="text-sm font-bold text-zinc-900 dark:text-zinc-50 leading-snug">
+                <strong>💰 Vía 3 (Software Listo · {item.priceLabel}):</strong> {via3Direct}
               </p>
             </div>
 
-            {/* Step 5: CTA */}
-            <div className="lg:col-span-12 rounded-2xl bg-zinc-900 dark:bg-zinc-800 text-white p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            {/* Step 5 */}
+            <div className="lg:col-span-12 rounded-2xl bg-zinc-900 dark:bg-zinc-800 text-white p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <div className="text-xs font-extrabold uppercase tracking-wider text-amber-400 mb-1">
-                  Paso 5 · Cierre y Llamado a la Acción
+                  Paso 5 · Llamado a la Acción (Taller Skool o Compra Directa)
                 </div>
                 <p className="text-lg sm:text-xl font-extrabold leading-snug">{item.liveCta}</p>
               </div>

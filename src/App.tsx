@@ -11,7 +11,6 @@ import {
   DollarSign,
   ExternalLink,
   Flame,
-  Gift,
   GraduationCap,
   Layers,
   MonitorPlay,
@@ -21,6 +20,8 @@ import {
   Search,
   Sparkles,
   Sun,
+  Terminal,
+  Tv,
   AlertTriangle,
   Wrench,
 } from 'lucide-react';
@@ -37,6 +38,7 @@ import {
 import { PlaybookModal } from './components/PlaybookModal';
 import { LiveQueueDrawer } from './components/LiveQueueDrawer';
 import { RemainingReposSection } from './components/RemainingReposSection';
+import { MasterPromptModal } from './components/MasterPromptModal';
 import { REMAINING_REPOS } from './data/remaining-repos';
 
 const PACK_ICONS: Record<PackId, typeof GraduationCap> = {
@@ -102,6 +104,7 @@ export default function App() {
   const [activePlaybook, setActivePlaybook] = useState<SalesPlaybook | null>(null);
   const [liveQueueIds, setLiveQueueIds] = useState<string[]>([]);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [promptModalOpen, setPromptModalOpen] = useState(false);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -196,6 +199,15 @@ export default function App() {
 
           <div className="flex items-center gap-2 sm:gap-3">
             <button
+              onClick={() => setPromptModalOpen(true)}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-violet-300 dark:border-violet-700 bg-violet-50 dark:bg-violet-500/15 hover:bg-violet-100 dark:hover:bg-violet-500/25 text-violet-800 dark:text-violet-300 text-xs font-bold transition-colors cursor-pointer"
+              title="Copiar Prompt Maestro para auditar y subir tus carpetas locales a GitHub"
+            >
+              <Terminal className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Prompt Carpetas Locales</span>
+            </button>
+
+            <button
               onClick={() => setDarkMode((v) => !v)}
               className="p-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100/70 dark:bg-zinc-900 hover:bg-zinc-200/70 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
               aria-label="Cambiar modo claro/oscuro"
@@ -227,13 +239,13 @@ export default function App() {
             <div className="max-w-3xl space-y-2.5">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold border border-amber-500/30 bg-amber-50 dark:bg-amber-500/10 text-amber-800 dark:text-amber-300">
                 <Sparkles className="w-3.5 h-3.5" />
-                <span>Playbook Personal de Ventas en Lives · Método Alex Hormozi</span>
+                <span>Estrategia de 3 Vías · Vibe Coding · Taller/Skool · Venta Directa</span>
               </div>
               <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50 leading-tight">
-                Elige una oferta, abre el guión y véndela en tu próximo Live
+                Muestra tus apps en vivo, protege tu código y monetiza por 3 vías
               </h1>
               <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed">
-                Cada uno de tus <strong>{PLAYBOOKS.length} proyectos</strong> incluye: de qué trata, gancho de 15 s, 3 dolores concretos, transformación emocional (Antes → Después), <strong>qué dar gratis vs. dónde cobrar la implementación</strong> y 3 ángulos listos para cámara.
+                Cada uno de tus <strong>{PLAYBOOKS.length} proyectos</strong> te sirve como: <strong>1) Escaparate en Live para monetizar Ads</strong> (enseñas la app terminada y la lógica general, sin regalar código), <strong>2) Puerta a tu Taller pago o Skool</strong> (con paso a paso y clonado privado) y <strong>3) Venta directa del software implementado</strong>.
               </p>
             </div>
 
@@ -255,6 +267,37 @@ export default function App() {
                 </div>
                 <div className="text-[11px] text-zinc-500 dark:text-zinc-400">Ángulos</div>
               </div>
+            </div>
+          </div>
+
+          {/* 3-Tier Strategy Strip */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div className="rounded-2xl border border-sky-200 dark:border-sky-900/60 bg-sky-50/60 dark:bg-sky-950/20 p-3.5 space-y-1">
+              <div className="flex items-center gap-1.5 text-xs font-extrabold text-sky-800 dark:text-sky-300">
+                <Tv className="w-4 h-4" />
+                <span>Vía 1 · Escaparate Live & Ads (Sin regalar código)</span>
+              </div>
+              <p className="text-xs text-zinc-700 dark:text-zinc-300 leading-snug">
+                Muestras la app ya terminada y la idea del prompt con <strong>Vibe Coding</strong> como gancho de alto valor — sin entregar el repo ni el paso a paso completo.
+              </p>
+            </div>
+            <div className="rounded-2xl border border-violet-200 dark:border-violet-900/60 bg-violet-50/60 dark:bg-violet-950/20 p-3.5 space-y-1">
+              <div className="flex items-center gap-1.5 text-xs font-extrabold text-violet-800 dark:text-violet-300">
+                <GraduationCap className="w-4 h-4" />
+                <span>Vía 2 · Taller Fijo / Comunidad Skool</span>
+              </div>
+              <p className="text-xs text-zinc-700 dark:text-zinc-300 leading-snug">
+                Pago fijo (3 días / semanas) o suscripción en <strong>Skool</strong> para ahorrar tiempo autodidacta: ahí SÍ enseñas el paso a paso y das acceso privado para clonar.
+              </p>
+            </div>
+            <div className="rounded-2xl border border-emerald-200 dark:border-emerald-900/60 bg-emerald-50/60 dark:bg-emerald-950/20 p-3.5 space-y-1">
+              <div className="flex items-center gap-1.5 text-xs font-extrabold text-emerald-800 dark:text-emerald-300">
+                <DollarSign className="w-4 h-4" />
+                <span>Vía 3 · Venta Directa del Software</span>
+              </div>
+              <p className="text-xs text-zinc-700 dark:text-zinc-300 leading-snug">
+                Para quien no quiere aprender ni programar: compra directamente el software ya terminado e implementado con su marca.
+              </p>
             </div>
           </div>
 
@@ -550,19 +593,19 @@ export default function App() {
                       </p>
                     </div>
 
-                    {/* Hormozi Mini Split: Free vs Paid */}
-                    <div className="grid grid-cols-1 gap-2 text-xs">
-                      <div className="rounded-lg bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-900/50 p-2.5">
-                        <span className="font-bold text-emerald-800 dark:text-emerald-400 inline-flex items-center gap-1">
-                          <Gift className="w-3.5 h-3.5" /> Gratis:
+                    {/* 3-Tier Mini Split */}
+                    <div className="grid grid-cols-1 gap-1.5 text-xs">
+                      <div className="rounded-lg bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200/70 dark:border-sky-900/50 px-2.5 py-2">
+                        <span className="font-bold text-sky-800 dark:text-sky-400 inline-flex items-center gap-1">
+                          <Tv className="w-3.5 h-3.5" /> Vía 1/2 (Escaparate → Skool):
                         </span>{' '}
                         <span className="text-zinc-700 dark:text-zinc-300 line-clamp-2">
                           {item.giveForFree}
                         </span>
                       </div>
-                      <div className="rounded-lg bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 p-2.5">
-                        <span className="font-bold text-zinc-900 dark:text-zinc-100 inline-flex items-center gap-1">
-                          <DollarSign className="w-3.5 h-3.5 text-amber-600" /> Cobras en:
+                      <div className="rounded-lg bg-emerald-50/60 dark:bg-emerald-950/25 border border-emerald-200/70 dark:border-emerald-900/50 px-2.5 py-2">
+                        <span className="font-bold text-emerald-800 dark:text-emerald-400 inline-flex items-center gap-1">
+                          <DollarSign className="w-3.5 h-3.5" /> Vía 3 (Venta Directa):
                         </span>{' '}
                         <span className="text-zinc-700 dark:text-zinc-300 line-clamp-2">
                           {item.chargeFor}
@@ -667,6 +710,9 @@ export default function App() {
         onRemove={(id) => setLiveQueueIds((prev) => prev.filter((x) => x !== id))}
         onClear={() => setLiveQueueIds([])}
       />
+
+      {/* Master Local Folder Prompt Modal */}
+      <MasterPromptModal open={promptModalOpen} onClose={() => setPromptModalOpen(false)} />
     </div>
   );
 }
