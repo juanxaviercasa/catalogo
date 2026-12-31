@@ -137,6 +137,18 @@ export default function App() {
 
   const hasFilters = activePack !== 'all' || modelFilter !== 'all' || onlyWithDemo || search.trim() !== '';
 
+  const activeIndex = useMemo(
+    () => (activePlaybook ? filtered.findIndex((p) => p.id === activePlaybook.id) : -1),
+    [activePlaybook, filtered],
+  );
+
+  const handlePrevPlaybook =
+    activeIndex > 0 ? () => setActivePlaybook(filtered[activeIndex - 1]) : undefined;
+  const handleNextPlaybook =
+    activeIndex >= 0 && activeIndex < filtered.length - 1
+      ? () => setActivePlaybook(filtered[activeIndex + 1])
+      : undefined;
+
   return (
     <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 transition-colors">
       {/* Sticky Header */}
@@ -574,12 +586,14 @@ export default function App() {
         </div>
       </footer>
 
-      {/* Playbook & Teleprompter Modal */}
+      {/* Playbook & Teleprompter Full-Screen View */}
       <PlaybookModal
         item={activePlaybook}
         pack={activePlaybook ? PACKS.find((p) => p.id === activePlaybook.pack) ?? null : null}
         inLiveQueue={activePlaybook ? liveQueueIds.includes(activePlaybook.id) : false}
         onToggleQueue={toggleQueue}
+        onPrev={handlePrevPlaybook}
+        onNext={handleNextPlaybook}
         onClose={() => setActivePlaybook(null)}
       />
 
