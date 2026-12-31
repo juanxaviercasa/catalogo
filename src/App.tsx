@@ -20,6 +20,7 @@ import {
   Search,
   Sparkles,
   Sun,
+  Wrench,
 } from 'lucide-react';
 import {
   BRAND_CONFIG,
@@ -33,6 +34,8 @@ import {
 } from './data/catalog';
 import { PlaybookModal } from './components/PlaybookModal';
 import { LiveQueueDrawer } from './components/LiveQueueDrawer';
+import { RemainingReposSection } from './components/RemainingReposSection';
+import { REMAINING_REPOS } from './data/remaining-repos';
 
 const PACK_ICONS: Record<PackId, typeof GraduationCap> = {
   preuni: GraduationCap,
@@ -76,7 +79,7 @@ const ACCENT_STYLES: Record<
 export default function App() {
   // Modo claro por defecto
   const [darkMode, setDarkMode] = useState(false);
-  const [activePack, setActivePack] = useState<PackId | 'all'>('all');
+  const [activePack, setActivePack] = useState<PackId | 'all' | 'restantes'>('all');
   const [modelFilter, setModelFilter] = useState<'all' | HormoziModel>('all');
   const [onlyWithDemo, setOnlyWithDemo] = useState(false);
   const [search, setSearch] = useState('');
@@ -110,7 +113,10 @@ export default function App() {
   }, [activePack, modelFilter, onlyWithDemo, search]);
 
   const activePackInfo = useMemo(
-    () => (activePack === 'all' ? null : PACKS.find((p) => p.id === activePack) ?? null),
+    () =>
+      activePack === 'all' || activePack === 'restantes'
+        ? null
+        : PACKS.find((p) => p.id === activePack) ?? null,
     [activePack],
   );
 
@@ -320,8 +326,26 @@ export default function App() {
                 </button>
               );
             })}
+
+            <button
+              onClick={() => setActivePack('restantes')}
+              className={`shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
+                activePack === 'restantes'
+                  ? 'bg-zinc-800 dark:bg-zinc-200 text-white dark:text-zinc-950 border-zinc-800 dark:border-zinc-200'
+                  : 'bg-zinc-100 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border-zinc-300 dark:border-zinc-700 hover:border-zinc-500'
+              }`}
+            >
+              <Wrench className="w-3.5 h-3.5" />
+              <span>Restantes / Revisar</span>
+              <span className="opacity-75 font-mono">({REMAINING_REPOS.length})</span>
+            </button>
           </div>
         </div>
+
+        {activePack === 'restantes' ? (
+          <RemainingReposSection />
+        ) : (
+          <>
 
         {/* Selected Pack Master Strategy */}
         {activePackInfo && (
@@ -571,6 +595,8 @@ export default function App() {
               );
             })}
           </div>
+        )}
+          </>
         )}
       </main>
 
