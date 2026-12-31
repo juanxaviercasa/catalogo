@@ -1,1 +1,1 @@
-{"root":["./src/app.tsx","./src/main.tsx","./src/components/reservemodal.tsx","./src/components/selectiondrawer.tsx","./src/data/catalog.ts"],"version":"5.7.3"}
+{"root":["./src/app.tsx","./src/main.tsx","./src/components/livequeuedrawer.tsx","./src/components/playbookmodal.tsx","./src/data/catalog.ts","./src/data/playbooks-docentes.ts","./src/data/playbooks-preuni-stem.ts","./src/data/playbooks-pymes-bienestar.ts","./src/data/types.ts"],"version":"5.7.3"}

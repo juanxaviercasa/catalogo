@@ -1,31 +1,13 @@
-# Catálogo Comercial — Cabello Salirrosas (`cabellosalirrosas.com`)
+# Centro de Mando de Ofertas & Lives (Estilo Alex Hormozi)
 
-Catálogo web interactivo en **Vite + React 19 + TypeScript + Tailwind CSS v4** que organiza las **64 aplicaciones y sistemas comercializables** de Juan Xavier Cabello en **5 líneas de negocio agrupadas por el dolor del cliente**:
+Herramienta interna personal en **Vite + React 19 + TypeScript + Tailwind CSS v4** desplegada en `cabellosalirrosas.com` para elegir qué proyecto vender en cada transmisión en vivo (TikTok Live, YouTube Live, Kick, Instagram).
 
-1. **Academia Online Preuniversitaria (≥ 18 años con experiencia postulando)** y Escuelas Matrices FFAA/PNP (16 soluciones)
-2. **Herramientas Digitales para Docentes Emprendedores y Academias** (17 soluciones)
-3. **Matemáticas Universitarias y Laboratorios Visuales STEM** (9 soluciones)
-4. **Pymes, Agencias y Ventas con IA** (16 soluciones)
-5. **Bienestar, Psicología y Productividad Personal** (6 soluciones)
+## Qué incluye cada uno de los 64 playbooks
 
-## Características
-
-- **36+ Demos en vivo enlazadas** (sin exponer repositorios privados).
-- **Precios referenciales en Soles (PEN)** + reserva directa por WhatsApp o correo.
-- **Cotizador multi-producto** ("Mi Cotización") con cálculo automático de descuento por paquete (15% al combinar 3 o más apps).
-- **Modo oscuro y modo claro** para presentaciones en vivo.
-- Configurado para despliegue directo en **Cloudflare Pages** (`public/_redirects`, `public/_headers`, `public/CNAME`).
-
-## Personalización rápida
-
-Edita `src/data/catalog.ts`:
-- `BRAND_CONFIG.whatsappNumber`: agrega tu número de WhatsApp en formato internacional (ej. `"51999999999"`).
-- `PACKS` y `PRODUCTS`: ajusta precios, etiquetas, demos o descripciones en un solo archivo.
-
-## Comandos
-
-```bash
-npm install
-npm run dev
-npm run build
-```
+- **De qué trata el proyecto** (explicación directa en 10 segundos).
+- **Gancho de apertura (0–15 s)** para frenar el scroll al iniciar el Live.
+- **3 problemas concretos que resuelve** en lenguaje cotidiano del comprador.
+- **Transformación emocional (Antes → Después)**: cómo sufre hoy vs. cómo se sentirá al lograrlo.
+- **Jugada estilo Alex Hormozi**: qué regalas o das gratis en el Live y dónde cobras (implementación, llave en mano, acompañamiento o membresía).
+- **3 ángulos de venta distintos** para rotar en múltiples Lives y Reels.
+- **Modo Guión Live (Teleprompter)** + **Escaleta de Mi Live de Hoy** + enlaces directos a Demo en Vivo y Repositorio GitHub.
