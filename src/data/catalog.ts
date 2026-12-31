@@ -39,9 +39,8 @@ export const BRAND_CONFIG = {
   domain: 'https://cabellosalirrosas.com',
   portfolioUrl: 'https://juan.cabellosalirrosas.com/',
   email: 'xavier@cabellosalirrosas.com',
-  // Configura aquí tu número de WhatsApp con código de país (ej. "51999999999").
-  // Si queda vacío, el botón de reserva abre correo o copia el resumen listo para pegar en WhatsApp.
-  whatsappNumber: '',
+  whatsappNumber: '51940713709',
+  whatsappDisplay: '+51 940 713 709',
   linkedinUrl: 'https://www.linkedin.com/in/xaviercabello/',
   tiktokUrl: 'https://www.tiktok.com/@sistemazenit',
 };

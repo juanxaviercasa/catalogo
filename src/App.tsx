@@ -664,6 +664,14 @@ export default function App() {
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-zinc-600 dark:text-zinc-400">
+            <a
+              href={`https://wa.me/${BRAND_CONFIG.whatsappNumber}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-emerald-600 dark:text-emerald-400 hover:underline transition-colors"
+            >
+              WhatsApp {BRAND_CONFIG.whatsappDisplay}
+            </a>
             <a href={`mailto:${BRAND_CONFIG.email}`} className="hover:text-amber-500 transition-colors">
               {BRAND_CONFIG.email}
             </a>
