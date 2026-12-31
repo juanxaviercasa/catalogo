@@ -90,7 +90,7 @@ const ACCENT_STYLES: Record<
 type SortKey = 'featured' | 'price-asc' | 'price-desc' | 'alpha';
 
 export default function App() {
-  const [darkMode, setDarkMode] = useState(true);
+  const [darkMode, setDarkMode] = useState(false);
   const [activePack, setActivePack] = useState<PackId | 'all'>('all');
   const [search, setSearch] = useState('');
   const [readiness, setReadiness] = useState<'all' | Readiness>('all');
