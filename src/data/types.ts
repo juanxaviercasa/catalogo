@@ -1,4 +1,4 @@
-export type PackId = 'preuni' | 'docentes' | 'stem' | 'pymes' | 'bienestar';
+export type PackId = 'preuni' | 'docentes' | 'stem' | 'pymes' | 'bienestar' | 'infra';
 
 export type HormoziModel =
   | 'gratis-implementacion'
@@ -15,7 +15,14 @@ export interface PackInfo {
   buyerFilter: string;
   corePain: string;
   hormoziMasterPlay: string;
-  accent: 'amber' | 'violet' | 'cyan' | 'emerald' | 'rose';
+  accent: 'amber' | 'violet' | 'cyan' | 'emerald' | 'rose' | 'blue';
+}
+
+export interface ReadinessWarning {
+  status: 'listo' | 'falta-pulir' | 'incompleto' | 'solo-interno';
+  label: string;
+  missing: string;
+  howToContinue: string;
 }
 
 export interface SalesPlaybook {
@@ -24,39 +31,31 @@ export interface SalesPlaybook {
   pack: PackId;
   hormoziModel: HormoziModel;
   hormoziModelLabel: string;
-  /** Explicación en 1–2 líneas de qué trata el proyecto en lenguaje sencillo */
   whatItIs: string;
-  /** Frase gancho de apertura (0–15 s) para iniciar el Live */
   liveHook: string;
-  /** Problemas concretos que resuelve */
   problems: [string, string, string];
-  /** Cómo se siente el cliente ANTES */
   beforeFeeling: string;
-  /** Cómo se va a sentir DESPUÉS de la transformación */
   afterFeeling: string;
-  /** Estrategia Hormozi: qué regalas / das gratis para destruir objeciones */
   giveForFree: string;
-  /** Estrategia Hormozi: dónde y cómo cobras (implementación, DFY, acompañamiento) */
   chargeFor: string;
-  /** Precio referencial de la implementación o servicio pagado */
   priceLabel: string;
-  /** 3 ángulos concretos para vender en distintos Lives o Reels */
   angles: [
     { label: string; copy: string },
     { label: string; copy: string },
     { label: string; copy: string },
   ];
-  /** CTA exacto para cerrar el Live */
   liveCta: string;
   demoUrl?: string;
   repoUrl: string;
   featured?: boolean;
   tags: string[];
+  /** Advertencia técnica: qué falta, si está listo o cómo continuar */
+  readinessWarning?: ReadinessWarning;
 }
 
 export const BRAND_CONFIG = {
   title: 'Centro de Mando de Ofertas & Lives',
-  subtitle: 'Playbook Interno Estilo Alex Hormozi · 64 Proyectos Listos para Vender',
+  subtitle: 'Playbook Interno Estilo Alex Hormozi · 79 Proyectos + 9 Revisión/Depuración',
   author: 'Juan Xavier Cabello',
   domain: 'https://cabellosalirrosas.com',
   whatsappNumber: '51940713709',
@@ -160,5 +159,19 @@ export const PACKS: PackInfo[] = [
     hormoziMasterPlay:
       'Úsalas como imán masivo en Lives virales (regalas el acceso a la experiencia interactiva a cambio de comentar una palabra clave) y monetizas con la versión Pro, comunidad o talleres de hábitos/productividad.',
     accent: 'rose',
+  },
+  {
+    id: 'infra',
+    shortName: 'Infra IA & Dev (Con Notas)',
+    title: 'Motores de IA, Fábrica Web y Utilidades Dev (Con Estado de Madurez)',
+    subtitle: '15 proyectos técnicos con advertencias claras: qué está listo, qué falta pulir y cómo decidir si continuar o vender a devs/agencias.',
+    badge: 'B2B Tech / Uso Interno · Revisar Estado Antes de Vender',
+    buyerFilter:
+      'Desarrolladores independientes, agencias digitales y freelancers tech (además de ser tu propia infraestructura para operar con costos mínimos).',
+    corePain:
+      'Pagar facturas altas de APIs de IA, empezar cada web desde cero, mover archivos gigantes entre nubes o perder tiempo en tareas repetitivas de despliegue y cobros.',
+    hormoziMasterPlay:
+      'Revisa primero la tarjeta de advertencia de cada proyecto: los que están «Listos» véndelos como setup/instalación (Gratis el método → Cobras el montaje); los que dicen «Falta pulir» o «Prototipo» complétalos o úsalos solo internamente antes de prometerlos en vivo.',
+    accent: 'blue',
   },
 ];

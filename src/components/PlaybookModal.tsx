@@ -233,7 +233,7 @@ export function PlaybookModal({
         {viewMode === 'desglose' ? (
           <div className="max-w-[1600px] mx-auto lg:h-full grid grid-cols-1 lg:grid-cols-12 lg:grid-rows-[auto_1fr_auto] gap-3.5">
             {/* ROW 1: Qué es (5 cols) + Gancho 0-15s (7 cols) */}
-            <section className="lg:col-span-5 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 flex flex-col justify-center gap-1.5 shadow-xs">
+            <section className="lg:col-span-5 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 flex flex-col justify-center gap-2 shadow-xs">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
                   <Target className="w-3.5 h-3.5 text-zinc-700 dark:text-zinc-300" />
@@ -246,6 +246,28 @@ export function PlaybookModal({
               <p className="text-sm font-medium text-zinc-800 dark:text-zinc-200 leading-snug">
                 {item.whatItIs}
               </p>
+              {item.readinessWarning && (
+                <div
+                  className={`rounded-xl border px-3 py-2 text-xs leading-snug ${
+                    item.readinessWarning.status === 'incompleto'
+                      ? 'bg-rose-50 dark:bg-rose-950/30 border-rose-300 dark:border-rose-800 text-rose-900 dark:text-rose-200'
+                      : item.readinessWarning.status === 'falta-pulir'
+                        ? 'bg-amber-50 dark:bg-amber-950/30 border-amber-300 dark:border-amber-800 text-amber-900 dark:text-amber-200'
+                        : item.readinessWarning.status === 'listo'
+                          ? 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200'
+                          : 'bg-slate-100 dark:bg-slate-900 border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200'
+                  }`}
+                >
+                  <div className="font-extrabold flex items-center gap-1">
+                    <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
+                    <span>{item.readinessWarning.label}</span>
+                  </div>
+                  <div className="mt-0.5">
+                    <strong>Falta:</strong> {item.readinessWarning.missing} ·{' '}
+                    <strong>Siguiente paso:</strong> {item.readinessWarning.howToContinue}
+                  </div>
+                </div>
+              )}
             </section>
 
             <section className="lg:col-span-7 rounded-2xl border border-amber-400/60 dark:border-amber-500/40 bg-amber-50/90 dark:bg-amber-500/10 p-4 flex flex-col justify-center gap-1.5 shadow-xs">

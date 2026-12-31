@@ -7,6 +7,7 @@ import {
   Briefcase,
   Check,
   Code2,
+  Cpu,
   DollarSign,
   ExternalLink,
   Flame,
@@ -20,6 +21,7 @@ import {
   Search,
   Sparkles,
   Sun,
+  AlertTriangle,
   Wrench,
 } from 'lucide-react';
 import {
@@ -43,6 +45,7 @@ const PACK_ICONS: Record<PackId, typeof GraduationCap> = {
   stem: Atom,
   pymes: Briefcase,
   bienestar: Brain,
+  infra: Cpu,
 };
 
 const ACCENT_STYLES: Record<
@@ -74,6 +77,18 @@ const ACCENT_STYLES: Record<
     border: 'border-rose-500/40',
     activeTab: 'bg-rose-600 text-white border-rose-600',
   },
+  blue: {
+    pill: 'bg-blue-500/15 text-blue-800 dark:text-blue-300 border-blue-500/30',
+    border: 'border-blue-500/40',
+    activeTab: 'bg-blue-600 text-white border-blue-600',
+  },
+};
+
+const WARNING_BADGE_STYLES = {
+  listo: 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200',
+  'falta-pulir': 'bg-amber-50 dark:bg-amber-950/30 border-amber-300 dark:border-amber-800 text-amber-900 dark:text-amber-200',
+  incompleto: 'bg-rose-50 dark:bg-rose-950/30 border-rose-300 dark:border-rose-800 text-rose-900 dark:text-rose-200',
+  'solo-interno': 'bg-slate-100 dark:bg-slate-900 border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200',
 };
 
 export default function App() {
@@ -236,7 +251,7 @@ export default function App() {
               </div>
               <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 px-3.5 py-2.5 text-center">
                 <div className="text-xl font-extrabold font-mono text-amber-600 dark:text-amber-400">
-                  192
+                  {PLAYBOOKS.length * 3}
                 </div>
                 <div className="text-[11px] text-zinc-500 dark:text-zinc-400">Ángulos</div>
               </div>
@@ -336,7 +351,7 @@ export default function App() {
               }`}
             >
               <Wrench className="w-3.5 h-3.5" />
-              <span>Restantes / Revisar</span>
+              <span>Depurar / Personal</span>
               <span className="opacity-75 font-mono">({REMAINING_REPOS.length})</span>
             </button>
           </div>
@@ -503,6 +518,26 @@ export default function App() {
                         {item.whatItIs}
                       </p>
                     </div>
+
+                    {/* Technical Readiness Warning (for Infra & Dev items) */}
+                    {item.readinessWarning && (
+                      <div
+                        className={`rounded-xl border p-2.5 text-xs space-y-1 ${
+                          WARNING_BADGE_STYLES[item.readinessWarning.status]
+                        }`}
+                      >
+                        <div className="font-extrabold flex items-center gap-1.5">
+                          <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
+                          <span>{item.readinessWarning.label}</span>
+                        </div>
+                        <p className="opacity-90 leading-snug line-clamp-2">
+                          <strong>Qué falta:</strong> {item.readinessWarning.missing}
+                        </p>
+                        <p className="opacity-90 leading-snug line-clamp-2">
+                          <strong>Cómo continuar:</strong> {item.readinessWarning.howToContinue}
+                        </p>
+                      </div>
+                    )}
 
                     {/* Live Hook Snippet */}
                     <div className="rounded-xl bg-amber-50/80 dark:bg-amber-500/10 border border-amber-200/80 dark:border-amber-500/25 p-3 text-xs">

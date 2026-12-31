@@ -3,7 +3,6 @@ import {
   Archive,
   CheckCircle2,
   Code2,
-  Cpu,
   ExternalLink,
   Search,
   Settings,
@@ -56,7 +55,6 @@ export function RemainingReposSection() {
   const counts = useMemo(
     () => ({
       all: REMAINING_REPOS.length,
-      infra: REMAINING_REPOS.filter((r) => r.category === 'infra-ia').length,
       marca: REMAINING_REPOS.filter((r) => r.category === 'marca-personal').length,
       eliminar: REMAINING_REPOS.filter((r) => r.category === 'eliminar').length,
     }),
@@ -86,13 +84,13 @@ export function RemainingReposSection() {
           <div className="space-y-1">
             <div className="inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-0.5 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">
               <Wrench className="w-3.5 h-3.5" />
-              <span>Revisión y Depuración · Los Otros 24 Repositorios</span>
+              <span>Depuración y Marca Personal · 9 Repositorios Restantes</span>
             </div>
             <h3 className="text-lg sm:text-xl font-extrabold text-zinc-900 dark:text-zinc-50">
-              Proyectos Restantes: Decide si Continuar, Mantener Interno o Eliminar
+              Marca Personal y Candidatos a Eliminar (79 Playbooks + 9 aquí = 88 Repos)
             </h3>
             <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">
-              Aquí están los <strong>24 repositorios</strong> que completan tus 88 proyectos (64 vendibles + 24 técnicos/personales/vacíos). Marca tu decisión en cada tarjeta (se guarda en tu navegador) o entra directo a GitHub para borrar los vacíos.
+              Los 15 motores de Infraestructura IA y Dev ya tienen su propia pestaña con advertencias de estado y guiones Hormozi. Aquí solo quedan tus <strong>2 repositorios de marca personal</strong> y los <strong>7 portafolios antiguos / stubs vacíos</strong> listos para depurar.
             </p>
           </div>
 
@@ -125,18 +123,6 @@ export function RemainingReposSection() {
               }`}
             >
               Todos ({counts.all})
-            </button>
-            <button
-              type="button"
-              onClick={() => setCatFilter('infra-ia')}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition-colors cursor-pointer ${
-                catFilter === 'infra-ia'
-                  ? 'bg-blue-600 text-white border-blue-600'
-                  : 'bg-zinc-50 dark:bg-zinc-950 text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-zinc-800'
-              }`}
-            >
-              <Cpu className="w-3.5 h-3.5" />
-              <span>Infraestructura IA & Dev ({counts.infra})</span>
             </button>
             <button
               type="button"
