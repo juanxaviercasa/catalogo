@@ -24,6 +24,8 @@ import {
   Tv,
   AlertTriangle,
   Wrench,
+  Rocket,
+  LogOut,
 } from 'lucide-react';
 import {
   BRAND_CONFIG,
@@ -39,6 +41,7 @@ import { PlaybookModal } from './components/PlaybookModal';
 import { LiveQueueDrawer } from './components/LiveQueueDrawer';
 import { RemainingReposSection } from './components/RemainingReposSection';
 import { MasterPromptModal } from './components/MasterPromptModal';
+import { LaunchPlanSection } from './components/LaunchPlanSection';
 import { REMAINING_REPOS } from './data/remaining-repos';
 
 const PACK_ICONS: Record<PackId, typeof GraduationCap> = {
@@ -96,6 +99,7 @@ const WARNING_BADGE_STYLES = {
 export default function App() {
   // Modo claro por defecto
   const [darkMode, setDarkMode] = useState(false);
+  const [activeView, setActiveView] = useState<'catalogo' | 'lanzamiento'>('lanzamiento');
   const [activePack, setActivePack] = useState<PackId | 'all' | 'restantes'>('all');
   const [modelFilter, setModelFilter] = useState<'all' | HormoziModel>('all');
   const [onlyWithDemo, setOnlyWithDemo] = useState(false);
@@ -198,6 +202,34 @@ export default function App() {
           </div>
 
           <div className="flex items-center gap-2 sm:gap-3">
+            {/* Primary Section Switcher */}
+            <div className="hidden md:flex items-center p-1 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100/80 dark:bg-zinc-900">
+              <button
+                type="button"
+                onClick={() => setActiveView('lanzamiento')}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all cursor-pointer ${
+                  activeView === 'lanzamiento'
+                    ? 'bg-amber-500 text-zinc-950 shadow-xs'
+                    : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100'
+                }`}
+              >
+                <Rocket className="w-3.5 h-3.5" />
+                <span>Plan Enero 2027</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveView('catalogo')}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all cursor-pointer ${
+                  activeView === 'catalogo'
+                    ? 'bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 shadow-xs'
+                    : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100'
+                }`}
+              >
+                <Layers className="w-3.5 h-3.5" />
+                <span>Catálogo ({PLAYBOOKS.length})</span>
+              </button>
+            </div>
+
             <button
               onClick={() => setPromptModalOpen(true)}
               className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-violet-300 dark:border-violet-700 bg-violet-50 dark:bg-violet-500/15 hover:bg-violet-100 dark:hover:bg-violet-500/25 text-violet-800 dark:text-violet-300 text-xs font-bold transition-colors cursor-pointer"
@@ -228,10 +260,53 @@ export default function App() {
                 </span>
               )}
             </button>
+
+            <a
+              href="/_auth/logout"
+              className="p-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100/70 dark:bg-zinc-900 hover:bg-rose-50 dark:hover:bg-rose-950/30 hover:border-rose-300 text-zinc-600 dark:text-zinc-300 hover:text-rose-700 transition-colors"
+              aria-label="Cerrar sesión"
+              title="Cerrar sesión"
+            >
+              <LogOut className="w-4 h-4" />
+            </a>
           </div>
+        </div>
+
+        {/* Mobile Primary View Switcher */}
+        <div className="md:hidden border-t border-zinc-200 dark:border-zinc-800 px-4 py-2 flex items-center gap-2 bg-zinc-50/90 dark:bg-zinc-950">
+          <button
+            type="button"
+            onClick={() => setActiveView('lanzamiento')}
+            className={`flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-extrabold border transition-all cursor-pointer ${
+              activeView === 'lanzamiento'
+                ? 'bg-amber-500 text-zinc-950 border-amber-500'
+                : 'bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-zinc-800'
+            }`}
+          >
+            <Rocket className="w-3.5 h-3.5" />
+            <span>Plan Enero 2027</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveView('catalogo')}
+            className={`flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-extrabold border transition-all cursor-pointer ${
+              activeView === 'catalogo'
+                ? 'bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 border-zinc-900 dark:border-zinc-100'
+                : 'bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-zinc-800'
+            }`}
+          >
+            <Layers className="w-3.5 h-3.5" />
+            <span>Catálogo ({PLAYBOOKS.length})</span>
+          </button>
         </div>
       </header>
 
+      {activeView === 'lanzamiento' ? (
+        <main className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+          <LaunchPlanSection />
+        </main>
+      ) : (
+        <>
       {/* Strategic Command Hero */}
       <section className="border-b border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-6">
@@ -677,6 +752,8 @@ export default function App() {
           </>
         )}
       </main>
+        </>
+      )}
 
       {/* Footer */}
       <footer className="mt-12 border-t border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950">
@@ -685,7 +762,7 @@ export default function App() {
             <strong>{BRAND_CONFIG.title}</strong> · Uso interno de {BRAND_CONFIG.author} ({BRAND_CONFIG.whatsappDisplay})
           </div>
           <div>
-            64 playbooks estilo Alex Hormozi · Actualiza cualquier guión en <code className="text-zinc-800 dark:text-zinc-200">src/data/</code>
+            {PLAYBOOKS.length} playbooks + Plan Enero 2027 · Actualiza en <code className="text-zinc-800 dark:text-zinc-200">src/data/</code>
           </div>
         </div>
       </footer>
