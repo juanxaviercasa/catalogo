@@ -23,6 +23,7 @@ import {
   Sparkles,
   Target,
   Users,
+  PlayCircle,
 } from 'lucide-react';
 import {
   DAILY_LIVE_LOOP,
@@ -40,6 +41,8 @@ import {
   type IntensiveSyllabus,
   type LiveObjection,
 } from '../data/launch-plan';
+import { LIVE_BREAKDOWNS } from '../data/live-breakdowns';
+import { LiveBreakdownModal } from './LiveBreakdownModal';
 
 type LaunchTab =
   | 'resumen'
@@ -81,6 +84,7 @@ const SYLLABUS_ACCENT: Record<IntensiveSyllabus['accent'], string> = {
 export function LaunchPlanSection() {
   const [activeTab, setActiveTab] = useState<LaunchTab>('resumen');
   const [activeSyllabus, setActiveSyllabus] = useState<IntensiveSyllabus['id']>('taller1');
+  const [activeLiveKey, setActiveLiveKey] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [objectionFilter, setObjectionFilter] = useState<'all' | LiveObjection['category']>('all');
   const [objectionSearch, setObjectionSearch] = useState('');
@@ -163,6 +167,16 @@ export function LaunchPlanSection() {
 
   const totalChecklistCount = LAUNCH_CALENDAR.length * 3;
   const doneChecklistCount = Object.values(completedLives).filter(Boolean).length;
+
+  const liveBreakdownKeys = useMemo(() => Object.keys(LIVE_BREAKDOWNS), []);
+  const activeLiveItem = activeLiveKey ? LIVE_BREAKDOWNS[activeLiveKey] ?? null : null;
+  const activeLiveIdx = activeLiveKey ? liveBreakdownKeys.indexOf(activeLiveKey) : -1;
+  const handlePrevLive =
+    activeLiveIdx > 0 ? () => setActiveLiveKey(liveBreakdownKeys[activeLiveIdx - 1]) : undefined;
+  const handleNextLive =
+    activeLiveIdx >= 0 && activeLiveIdx < liveBreakdownKeys.length - 1
+      ? () => setActiveLiveKey(liveBreakdownKeys[activeLiveIdx + 1])
+      : undefined;
 
   return (
     <div className="space-y-6">
@@ -589,7 +603,8 @@ export function LaunchPlanSection() {
               </h3>
               <p className="text-xs text-zinc-500 dark:text-zinc-400">
                 <strong>Días 1–3:</strong> Solo individuales ($29 en vivo / $39 regular) ·{' '}
-                <strong>Días 4–6:</strong> Estreno del Combo Trilogía ($79 USD / S/ 250). Marca cada transmisión completada.
+                <strong>Días 4–6:</strong> Estreno del Combo Trilogía ($79 USD / S/ 250).{' '}
+                <strong>Haz clic en cualquier transmisión para abrir su desglose minuto a minuto (50–55 min).</strong>
               </p>
             </div>
             <div className="px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 text-xs font-extrabold text-emerald-800 dark:text-emerald-300 font-mono">
@@ -636,35 +651,92 @@ export function LaunchPlanSection() {
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
                     {slots.map((s) => {
                       const done = Boolean(completedLives[s.key]);
+                      const hasBreakdown = Boolean(LIVE_BREAKDOWNS[s.key]);
+                      const intensiveTarget: IntensiveSyllabus['id'] | null =
+                        day.phase === 'intensivo' && s.key.endsWith('-l2')
+                          ? day.date === 'Jue 7 Ene'
+                            ? 'taller1'
+                            : day.date === 'Vie 8 Ene'
+                              ? 'taller2'
+                              : 'taller3'
+                          : null;
+
+                      const handleOpenSlot = () => {
+                        if (hasBreakdown) {
+                          setActiveLiveKey(s.key);
+                        } else if (intensiveTarget) {
+                          setActiveSyllabus(intensiveTarget);
+                          setActiveTab('silabo');
+                        }
+                      };
+
                       return (
-                        <button
+                        <div
                           key={s.key}
-                          type="button"
-                          onClick={() => toggleCompleted(s.key)}
-                          className={`text-left rounded-xl border p-3 transition-all cursor-pointer ${
+                          onClick={handleOpenSlot}
+                          role="button"
+                          tabIndex={0}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                              e.preventDefault();
+                              handleOpenSlot();
+                            }
+                          }}
+                          className={`group text-left rounded-xl border p-3.5 flex flex-col justify-between gap-2.5 transition-all cursor-pointer ${
                             done
-                              ? 'bg-emerald-50/70 dark:bg-emerald-950/25 border-emerald-400 dark:border-emerald-700 opacity-80'
-                              : 'bg-zinc-50 dark:bg-zinc-950 border-zinc-200 dark:border-zinc-800 hover:border-zinc-400'
+                              ? 'bg-emerald-50/70 dark:bg-emerald-950/25 border-emerald-400 dark:border-emerald-700'
+                              : intensiveTarget
+                                ? 'bg-amber-50/70 dark:bg-amber-950/20 border-amber-300 dark:border-amber-600/50 hover:border-amber-500 shadow-xs'
+                                : 'bg-zinc-50 dark:bg-zinc-950 border-zinc-200 dark:border-zinc-800 hover:border-amber-500 hover:bg-white dark:hover:bg-zinc-900'
                           }`}
                         >
-                          <div className="flex items-center justify-between gap-2 mb-1">
-                            <span className="text-[11px] font-extrabold text-zinc-700 dark:text-zinc-300">
-                              {s.label}
-                            </span>
-                            <span
-                              className={`w-4 h-4 rounded-full border flex items-center justify-center ${
-                                done
-                                  ? 'bg-emerald-600 border-emerald-600 text-white'
-                                  : 'border-zinc-300 dark:border-zinc-700'
+                          <div className="space-y-1.5">
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="text-[11px] font-extrabold text-zinc-700 dark:text-zinc-300">
+                                {s.label}
+                              </span>
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  toggleCompleted(s.key);
+                                }}
+                                title={done ? 'Desmarcar' : 'Marcar como realizado'}
+                                className={`w-5 h-5 rounded-full border flex items-center justify-center transition-colors cursor-pointer ${
+                                  done
+                                    ? 'bg-emerald-600 border-emerald-600 text-white'
+                                    : 'border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:border-emerald-500'
+                                }`}
+                              >
+                                {done && <Check className="w-3 h-3" />}
+                              </button>
+                            </div>
+                            <p
+                              className={`text-xs leading-snug ${
+                                done ? 'line-through text-zinc-500' : 'text-zinc-800 dark:text-zinc-200'
                               }`}
                             >
-                              {done && <Check className="w-3 h-3" />}
+                              {s.text}
+                            </p>
+                          </div>
+
+                          <div className="pt-2 border-t border-zinc-200/70 dark:border-zinc-800/80 flex items-center justify-between text-[11px] font-extrabold">
+                            {hasBreakdown ? (
+                              <span className="inline-flex items-center gap-1 text-amber-700 dark:text-amber-400 group-hover:underline">
+                                <PlayCircle className="w-3.5 h-3.5" />
+                                <span>Abrir clase minuto a minuto</span>
+                              </span>
+                            ) : (
+                              <span className="inline-flex items-center gap-1 text-rose-700 dark:text-rose-400 group-hover:underline">
+                                <BookOpen className="w-3.5 h-3.5" />
+                                <span>Abrir sílabo del intensivo</span>
+                              </span>
+                            )}
+                            <span className="font-mono text-[10px] text-zinc-400">
+                              {hasBreakdown ? '50–55m' : '4h'}
                             </span>
                           </div>
-                          <p className={`text-xs leading-snug ${done ? 'line-through text-zinc-500' : 'text-zinc-800 dark:text-zinc-200'}`}>
-                            {s.text}
-                          </p>
-                        </button>
+                        </div>
                       );
                     })}
                   </div>
@@ -897,6 +969,17 @@ export function LaunchPlanSection() {
           </div>
         </div>
       )}
+      {/* Full-Screen Minute-by-Minute Live Breakdown Viewer */}
+      <LiveBreakdownModal
+        item={activeLiveItem}
+        isDone={activeLiveKey ? Boolean(completedLives[activeLiveKey]) : false}
+        onToggleDone={() => {
+          if (activeLiveKey) toggleCompleted(activeLiveKey);
+        }}
+        onPrev={handlePrevLive}
+        onNext={handleNextLive}
+        onClose={() => setActiveLiveKey(null)}
+      />
     </div>
   );
 }

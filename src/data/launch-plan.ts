@@ -263,7 +263,7 @@ export const DIFFERENTIATORS = [
 
 export const POINT_A_TO_B: PointABRow[] = [
   {
-    before: 'Frustrado armando sesiones de aprendizaje, exámenes, prácticas, PAC, PEI y sílabos manualmente desde cero.',
+    before: 'Frustrado armando sesiones de aprendizaje, exámenes, prácticas, PAT, PEI y sílabos manualmente desde cero.',
     after: 'Genera materiales limpios, bien diagramados y listos a la primera desde su propia PC con IA sin pelear con formatos.',
   },
   {
@@ -346,7 +346,7 @@ export const DAILY_LIVE_LOOP: DailySlot[] = [
     slot: 'Live 1 · Mañana (Vacaciones)',
     time: '10:00 – 10:50 AM (Perú)',
     duration: '45–50 min',
-    axis: 'Productividad Docente · Eliminar la carga administrativa (sesiones, exámenes, prácticas, PAC, PEI y sílabos con IA local). Ideal a las 10 AM porque en enero están de vacaciones y ya desayunaron con calma.',
+    axis: 'Productividad Docente · Eliminar la carga administrativa (sesiones, exámenes, prácticas, PAT, PEI y sílabos con IA local). Ideal a las 10 AM porque en enero están de vacaciones y ya desayunaron con calma.',
     targetWorkshop: 'Intensivo 1 (Jue 7 Ene · 3–7 PM)',
     accent: 'blue',
     directSoftware: ['rale-docentes (S/ 99)', 'turniting (S/ 129)', 'libromd-workbench (S/ 119)', 'plataforma-matematica (S/ 149)'],
@@ -354,7 +354,7 @@ export const DAILY_LIVE_LOOP: DailySlot[] = [
   {
     id: 'live-2',
     slot: 'Live 2 · Tarde',
-    time: '4:00 – 4:50 PM (Días 1–6) · 12:30 – 1:15 PM (Días 7–9)',
+    time: '4:00 – 4:50 PM (Días 1–6 · Días 7–9 bloque Intensivo 3–7 PM)',
     duration: '45–50 min',
     axis: 'Marca & Negocio Docente · Identidad visual, logo, branding, videos locales sin suscripciones y cómo vender cursos online. A las 4 PM ya almorzaron y calientan el hábito vespertino del taller.',
     targetWorkshop: 'Intensivo 2 (Vie 8 Ene · 3–7 PM)',
@@ -405,7 +405,7 @@ export const LAUNCH_CALENDAR: CalendarDay[] = [
     date: 'Lun 4 Ene',
     phase: 'fase2',
     phaseLabel: 'Fase 2 · Día 4 (Estreno Combo $79)',
-    live1: 'Planeamiento anual: PAC, PEI y sílabos ordenados sin trasnochar (rale-docentes).',
+    live1: 'Planeamiento anual: PAT, PEI y sílabos ordenados sin trasnochar (rale-docentes).',
     live2: 'Tu propia página web y embudo docente en 48 h (profesor-matematica + talleres).',
     live3: 'Transforma un tema difícil en laboratorio visual (funciones + transformaciones_geometricas).',
     commercialFocus: 'ESTRENO DEL COMBO TRILOGÍA ($79 USD / S/ 250 vs. $117 USD / S/ 405 por separado · ahorra $38 / S/ 155).',
@@ -432,25 +432,25 @@ export const LAUNCH_CALENDAR: CalendarDay[] = [
     date: 'Jue 7 Ene',
     phase: 'intensivo',
     phaseLabel: 'Intensivo 1 (3:00 – 7:00 PM)',
-    live1: '10:00 AM Calentamiento final Intensivo 1 + 12:30 PM recordatorio breve.',
+    live1: '10:00 AM · Calentamiento final Intensivo 1: qué traer listo y últimas vacantes en vivo.',
     live2: '15:00–18:00 INTENSIVO 1: Materiales Pedagógicos IA + 18:00–18:30 Q&A + 18:30–19:00 Mentoría.',
-    live3: '20:30 Entregables logrados hoy + Último llamado Intensivo 2 (mañana 3 PM).',
+    live3: '8:30 PM · Entregables logrados hoy + Último llamado Intensivo 2 (mañana 3 PM).',
     commercialFocus: 'Intensivo 1 + Q&A + Descuento exclusivo a Mentoría Grupal.',
   },
   {
     date: 'Vie 8 Ene',
     phase: 'intensivo',
     phaseLabel: 'Intensivo 2 (3:00 – 7:00 PM)',
-    live1: '10:00 AM Logros Intensivo 1 + 12:30 PM calentamiento corto Intensivo 2.',
+    live1: '10:00 AM · Logros del Intensivo 1 + preparación en vivo del Intensivo 2.',
     live2: '15:00–18:00 INTENSIVO 2: Marketing y Marca Personal IA + 18:00–18:30 Q&A + 18:30–19:00 Mentoría.',
-    live3: '20:30 Logros Intensivo 2 + Último llamado Intensivo 3 (mañana 3 PM).',
+    live3: '8:30 PM · Logros del Intensivo 2 + Último llamado Intensivo 3 (mañana 3 PM).',
     commercialFocus: 'Intensivo 2 + Q&A + Descuento exclusivo a Mentoría Grupal.',
   },
   {
     date: 'Sáb 9 Ene',
     phase: 'intensivo',
     phaseLabel: 'Intensivo 3 (3:00 – 7:00 PM)',
-    live1: '10:00 AM Logros Intensivos 1 y 2 + 12:30 PM calentamiento final Intensivo 3.',
+    live1: '10:00 AM · Logros Intensivos 1 y 2 + calentamiento final Intensivo 3.',
     live2: '15:00–18:00 INTENSIVO 3: Web App Educativa para el Aula + 18:00–18:30 Q&A + 18:30–19:00 Mentoría.',
     live3: '20:30 Muestra de proyectos terminados + Q&A final últimos cupos Mentoría Grupal.',
     commercialFocus: 'Intensivo 3 + Cierre definitivo de cupos de Mentoría de Enero.',
@@ -462,9 +462,9 @@ export const INTENSIVE_SYLLABI: IntensiveSyllabus[] = [
     id: 'taller1',
     badge: 'Intensivo 1 · Jueves 7 Ene',
     day: 'Jueves 7 de Enero · 3:00 PM – 7:00 PM (Perú)',
-    title: 'Materiales Pedagógicos con IA desde tu PC: Sesiones, Exámenes, PAC, PEI y Sílabos Listos a la Primera',
+    title: 'Materiales Pedagógicos con IA desde tu PC: Sesiones, Exámenes, PAT, PEI y Sílabos Listos a la Primera',
     deliverable:
-      '1 sesión de aprendizaje completa + 1 examen/práctica con rúbrica impecable + estructura configurada para PAC/PEI/sílabos lista para usar todo el año escolar.',
+      '1 sesión de aprendizaje completa + 1 examen/práctica con rúbrica impecable + estructura configurada para PAT/PEI/sílabos lista para usar todo el año escolar.',
     accent: 'blue',
     blocks: [
       {
@@ -493,7 +493,7 @@ export const INTENSIVE_SYLLABI: IntensiveSyllabus[] = [
       },
       {
         time: '17:10 – 18:00',
-        title: 'Bloque 3 · PAC, PEI y Sílabos + Entrega del Kit Esencial',
+        title: 'Bloque 3 · PAT, PEI y Sílabos + Entrega del Kit Esencial',
         type: 'work',
         detail: 'Flujo práctico para documentos largos institucionales + entrega del kit privado y depurado del taller. Proyecto terminado a las 6:00 PM.',
       },
